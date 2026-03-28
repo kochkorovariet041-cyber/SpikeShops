@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpikeIndo | Elite The Spike Accounts Market</title>
+    <style>
+        /* INDONESIA-THEMED COLOR SCHEME (Deep Purple + Gold) */
+        :root { 
+            --bg: #0a001a; 
+            --card: #140129; 
+            --main: #ffcc00; /* Gold */
+            --accent: #ff3300; /* Red Accent */
+            --text: #f0e6ff; 
+            --border: #3d0080;
+            --shadow: 0 4px 20px rgba(85, 0, 170, 0.4);
+        }
+
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 70px; }
+        
+        /* HEADER */
+        header { text-align: center; padding: 25px 15px; background: var(--card); border-bottom: 2px solid var(--main); box-shadow: var(--shadow); }
+        header h1 { color: var(--main); margin: 0; text-transform: uppercase; letter-spacing: 2.5px; font-size: 26px; }
+        header p { margin: 8px 0 0; font-size: 14px; color: #bba0dd; font-weight: bold; }
+
+        /* BOTTOM NAVIGATION (App Style) */
+        .nav { display: flex; justify-content: space-around; background: var(--card); padding: 12px 0; position: fixed; bottom: 0; width: 100%; border-top: 2px solid var(--main); box-shadow: 0 -5px 20px rgba(0,0,0,0.6); z-index: 100; }
+        .nav-item { color: #8c66ba; text-decoration: none; text-align: center; font-size: 12px; font-weight: 800; text-transform: uppercase; flex: 1; transition: 0.3s; }
+        .nav-item.active { color: var(--main); }
+        .nav-item i { display: block; font-size: 22px; margin-bottom: 4px; }
+
+        /* MAIN CONTENT */
+        .container { padding: 15px; max-width: 600px; margin: 0 auto; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .active-section { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* PRODUCT CARDS */
+        .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: var(--shadow); transition: 0.3s; }
+        .card:hover { border-color: var(--main); transform: scale(1.01); }
+        .card h3 { margin-top: 0; color: white; font-size: 20px; }
+        .stats { font-size: 14px; color: #aaa; margin: 10px 0; border-left: 2px solid var(--accent); padding-left: 10px; }
+        
+        /* PRICE AND CURRENCY */
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border); }
+        .price-main { color: var(--main); font-size: 28px; font-weight: 900; }
+        .price-converted { font-size: 14px; color: #bba0dd; text-align: right; }
+
+        /* FORMS & BUTTONS */
+        input, textarea, select { width: 100%; padding: 14px; margin: 10px 0; background: #230141; border: 2px solid var(--border); color: white; border-radius: 10px; box-sizing: border-box; font-size: 16px; }
+        input:focus, select:focus { border-color: var(--main); outline: none; }
+        
+        .btn { background: var(--main); color: black; border: none; padding: 16px; width: 100%; font-weight: 900; border-radius: 10px; cursor: pointer; font-size: 16px; text-transform: uppercase; transition: 0.3s; letter-spacing: 1px; }
+        .btn:hover { background: white; box-shadow: 0 0 15px var(--main); }
+        .btn-hold { background: var(--accent); color: white; margin-top: 10px; }
+
+        /* STATUS */
+        .status-ok { color: #00ff00; font-weight: bold; background: rgba(0,255,0,0.1); padding: 5px 10px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>SpikeMarket ID</h1>
+    <p>Indonesia's Elite The Spike Community Market</p>
+</header>
+
+<div class="nav">
+    <a href="#" class="nav-item active" id="nav-market" onclick="show('market')"><i>🛒</i>Market</a>
+    <a href="#" class="nav-item" id="nav-sell" onclick="show('sell')"><i>➕</i>Sell Acc</a>
+    <a href="#" class="nav-item" id="nav-profile" onclick="show('profile')"><i>👤</i>Cabinet</a>
+</div>
+
+<div class="container">
+    
+    <div id="market" class="section active-section">
+        <h2>Featured Accounts</h2>
+        
+        <div class="card">
+            <h3>Nishikawa GOD Max + 5000 Gems</h3>
+            <div class="stats">
+                • Server: Asia | Level: 150<br>
+                • Rank: S+ | Full Access<br>
+                • Rare Skins: Beach, Halloween 2023
+            </div>
+            
+            <div class="price-row">
+                <div class="price-main">Rp 150.000</div>
+                <div class="price-converted">
+                    ≈ $9.50 (USD)<br>
+                    ≈ 850 сом (KGS)
+                </div>
+            </div>
+            <button class="btn" onclick="openChat('Nishikawa God')">Secure Buy / Chat</button>
+        </div>
+
+        <div class="card">
+            <h3>Lee Jae-Hyun (Max) + Starter Gems</h3>
+            <div class="stats">
+                • Server: World | Level: 80<br>
+                • Rank: S | Fast Delivery
+            </div>
+            <div class="price-row">
+                <div class="price-main">Rp 75.000</div>
+                <div class="price-converted">
+                    ≈ $4.70 (USD)<br>
+                    ≈ 420 сом (KGS)
+                </div>
+            </div>
+            <button class="btn" onclick="openChat('Lee Jae-Hyun')">Secure Buy / Chat</button>
+        </div>
+    </div>
+
+    <div id="sell" class="section">
+        <h2>Submit Your Account</h2>
+        <div class="card">
+            <p style="font-size:14px; color:#bba0dd;">Fill details. Once verified by our team, your acc will appear on the market.</p>
+            <input type="text" id="accTitle" placeholder="Title (e.g., Nishikawa Full)">
+            <select id="accRank">
+                <option value="" disabled selected>Select Main Character Rank</option>
+                <option value="S+">S+</option>
+                <option value="S">S</option>
+                <option value="A+">A+</option>
+            </select>
+            <textarea id="accDesc" placeholder="Description (Skins, Gems, Level, etc.)" style="height:100px;"></textarea>
+            <input type="number" id="accPrice" placeholder="Price in IDR (Rp)">
+            <button class="btn" onclick="submitAcc()">Submit for Verification</button>
+        </div>
+    </div>
+
+    <div id="profile" class="section">
+        <h2>My Dashboard</h2>
+        <div class="card">
+            <p>User ID: <b>888910</b></p>
+            <p>Available Balance: <b class="price-main">Rp 0</b></p>
+            <p>Verification Status: <span class="status-ok">LEGIT SELLER</span></p>
+            <button class="btn" style="background: #333; color:white; margin-top:10px;">View Sales History</button>
+        </div>
+
+        <div class="card">
+            <h3>Pament & Payout Settings</h3>
+            <p style="font-size:14px; color:#bba0dd;">Connect your local Indonesian system to receive money.</p>
+            
+            <select id="bankSelect">
+                <option value="dana">DANA</option>
+                <option value="ovo">OVO</option>
+                <option value="gopay">GoPay</option>
+                <option value="bca">Bank BCA</option>
+                <option value="mandiri">Bank Mandiri</option>
+            </select>
+            
+            <input type="text" id="bankCard" placeholder="Account Number or Phone (62...)">
+            <button class="btn" onclick="saveReqs()">Connect Wallet</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // NAVIGATION LOGIC
+    function show(sectionId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        
+        document.getElementById(sectionId).classList.add('active-section');
+        document.getElementById('nav-' + sectionId).classList.add('active');
+        
+        window.scrollTo(0, 0);
+    }
+
+    // SUBMIT LOGIC
+    function submitAcc() {
+        let title = document.getElementById('accTitle').value;
+        let price = document.getElementById('accPrice').value;
+        if(title && price) {
+            alert('Acc "' + title + '" sent for moderation. Verification takes 10-15 min.');
+        } else {
+            alert('Please fill title and price!');
+        }
+    }
+
+    // SAVING LOGIC
+    function saveReqs() {
+        let bank = document.getElementById('bankSelect').options[document.getElementById('bankSelect').selectedIndex].text;
+        let card = document.getElementById('bankCard').value;
+        if(card) {
+            alert('Reks Connected!\nYour sales will be sent to:\n' + bank + '\n' + card);
+        } else {
+            alert('Enter Account Number/Phone!');
+        }
+    }
+
+    // CHAT LOGIC
+    function openChat(accName) {
+        alert('Opening SECURE CHAT with seller of "' + accName + '".\n\nHOLD System is active: Buyer funds are frozen until account transfer is confirmed by buyer.');
+    }
+</script>
+
+</body>
+</html>
